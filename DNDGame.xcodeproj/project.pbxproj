@@ -6,6 +6,16 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		63C2FF0A2ECA164E00B36BAD /* instructions.md in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF022ECA164E00B36BAD /* instructions.md */; };
+		63C2FF0B2ECA164E00B36BAD /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF092ECA164E00B36BAD /* README.md */; };
+		63C2FF0C2ECA164E00B36BAD /* roadmap.md in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF072ECA164E00B36BAD /* roadmap.md */; };
+		63C2FF0D2ECA164E00B36BAD /* agents.md in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF012ECA164E00B36BAD /* agents.md */; };
+		63C2FF0E2ECA164E00B36BAD /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF052ECA164E00B36BAD /* .gitignore */; };
+		63C2FF102ECA164E00B36BAD /* prompts.md in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF032ECA164E00B36BAD /* prompts.md */; };
+		63C2FF112ECA164E00B36BAD /* idea-ios.md in Resources */ = {isa = PBXBuildFile; fileRef = 63C2FF062ECA164E00B36BAD /* idea-ios.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		63C2FEE32ECA15D800B36BAD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +37,13 @@
 		63C2FED02ECA15D700B36BAD /* DNDGame.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DNDGame.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		63C2FEE22ECA15D800B36BAD /* DNDGameTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DNDGameTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		63C2FEEC2ECA15D800B36BAD /* DNDGameUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DNDGameUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		63C2FF012ECA164E00B36BAD /* agents.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = agents.md; sourceTree = "<group>"; };
+		63C2FF022ECA164E00B36BAD /* instructions.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = instructions.md; sourceTree = "<group>"; };
+		63C2FF032ECA164E00B36BAD /* prompts.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = prompts.md; sourceTree = "<group>"; };
+		63C2FF052ECA164E00B36BAD /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		63C2FF062ECA164E00B36BAD /* idea-ios.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "idea-ios.md"; sourceTree = "<group>"; };
+		63C2FF072ECA164E00B36BAD /* roadmap.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = roadmap.md; sourceTree = "<group>"; };
+		63C2FF092ECA164E00B36BAD /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +92,10 @@
 		63C2FEC72ECA15D700B36BAD = {
 			isa = PBXGroup;
 			children = (
+				63C2FF042ECA164E00B36BAD /* .github */,
+				63C2FF052ECA164E00B36BAD /* .gitignore */,
+				63C2FF082ECA164E00B36BAD /* docs */,
+				63C2FF092ECA164E00B36BAD /* README.md */,
 				63C2FED22ECA15D700B36BAD /* DNDGame */,
 				63C2FEE52ECA15D800B36BAD /* DNDGameTests */,
 				63C2FEEF2ECA15D800B36BAD /* DNDGameUITests */,
@@ -90,6 +111,33 @@
 				63C2FEEC2ECA15D800B36BAD /* DNDGameUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		63C2FF002ECA164E00B36BAD /* workflows */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = workflows;
+			sourceTree = "<group>";
+		};
+		63C2FF042ECA164E00B36BAD /* .github */ = {
+			isa = PBXGroup;
+			children = (
+				63C2FF002ECA164E00B36BAD /* workflows */,
+				63C2FF012ECA164E00B36BAD /* agents.md */,
+				63C2FF022ECA164E00B36BAD /* instructions.md */,
+				63C2FF032ECA164E00B36BAD /* prompts.md */,
+			);
+			path = .github;
+			sourceTree = "<group>";
+		};
+		63C2FF082ECA164E00B36BAD /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				63C2FF062ECA164E00B36BAD /* idea-ios.md */,
+				63C2FF072ECA164E00B36BAD /* roadmap.md */,
+			);
+			path = docs;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -212,6 +260,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				63C2FF0A2ECA164E00B36BAD /* instructions.md in Resources */,
+				63C2FF0B2ECA164E00B36BAD /* README.md in Resources */,
+				63C2FF0C2ECA164E00B36BAD /* roadmap.md in Resources */,
+				63C2FF0D2ECA164E00B36BAD /* agents.md in Resources */,
+				63C2FF0E2ECA164E00B36BAD /* .gitignore in Resources */,
+				63C2FF102ECA164E00B36BAD /* prompts.md in Resources */,
+				63C2FF112ECA164E00B36BAD /* idea-ios.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

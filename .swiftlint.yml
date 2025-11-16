@@ -1,0 +1,86 @@
+# SwiftLint Configuration for DNDGame
+# Last Updated: 2025-11-16
+
+# Paths to include/exclude from linting
+included:
+  - DNDGame
+  - Tests
+
+excluded:
+  - Pods
+  - .build
+  - DNDGame.xcodeproj
+  - DNDGameTests
+  - DNDGameUITests
+
+# Rule Configuration
+disabled_rules:
+  - trailing_whitespace
+
+opt_in_rules:
+  - empty_count
+  - empty_string
+  - explicit_init
+  - first_where
+  - sorted_imports
+  - vertical_whitespace_closing_braces
+  - vertical_whitespace_opening_braces
+
+# Line Length
+line_length:
+  warning: 120
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+
+# Function Body Length
+function_body_length:
+  warning: 50
+  error: 100
+
+# Type Body Length
+type_body_length:
+  warning: 300
+  error: 500
+
+# File Length
+file_length:
+  warning: 500
+  error: 1000
+
+# Identifier Names
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  max_length:
+    warning: 50
+    error: 60
+  excluded:
+    - id
+    - hp
+    - xp
+    - ac
+    - db
+
+# Type Name
+type_name:
+  min_length: 3
+  max_length:
+    warning: 40
+    error: 50
+
+# Cyclomatic Complexity
+cyclomatic_complexity:
+  warning: 15
+  error: 25
+
+# Nesting
+nesting:
+  type_level:
+    warning: 2
+  statement_level:
+    warning: 5
+
+# Reporter
+reporter: "xcode"
