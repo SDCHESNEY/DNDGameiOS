@@ -12,7 +12,7 @@ struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
 
     @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \Item.timestamp, ascending: true)],
+        sortDescriptors: [NSSortDescriptor(keyPath: \Item.name, ascending: true)],
         animation: .default)
     private var items: FetchedResults<Item>
 
@@ -21,9 +21,9 @@ struct ContentView: View {
             List {
                 ForEach(items) { item in
                     NavigationLink {
-                        Text("Item at \(item.timestamp!, formatter: itemFormatter)")
+                        Text("Item: \(item.name ?? "Unknown")")
                     } label: {
-                        Text(item.timestamp!, formatter: itemFormatter)
+                        Text(item.name ?? "Unknown")
                     }
                 }
                 .onDelete(perform: deleteItems)
@@ -45,7 +45,9 @@ struct ContentView: View {
     private func addItem() {
         withAnimation {
             let newItem = Item(context: viewContext)
-            newItem.timestamp = Date()
+            newItem.id = UUID()
+            newItem.name = "New Item"
+            newItem.type = "misc"
 
             do {
                 try viewContext.save()

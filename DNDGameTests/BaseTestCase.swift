@@ -10,6 +10,7 @@ import CoreData
 @testable import DNDGame
 
 /// Base test case class with common test utilities
+@MainActor
 class BaseTestCase: XCTestCase {
     var testContext: NSManagedObjectContext!
     var persistenceController: PersistenceController!

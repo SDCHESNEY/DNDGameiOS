@@ -1,9 +1,147 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
-    <entity name="Item" representedClassName="Item" syncable="YES" codeGenerationType="class">
-        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23506" systemVersion="23506" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    
+    <!-- GameSession Entity -->
+    <entity name="GameSession" representedClassName="GameSession" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="lastPlayedAt" optional="YES" attributeType="Date" usesScalarValueType="NO" indexed="YES"/>
+        <attribute name="mode" optional="YES" attributeType="String"/>
+        <attribute name="sceneDescription" optional="YES" attributeType="String"/>
+        <attribute name="currentSceneType" optional="YES" attributeType="String"/>
+        <relationship name="messages" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Message" inverseName="session" inverseEntity="Message"/>
+        <relationship name="rolls" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="DiceRoll" inverseName="session" inverseEntity="DiceRoll"/>
+        <relationship name="characters" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Character" inverseName="sessions" inverseEntity="Character"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
     </entity>
+    
+    <!-- Character Entity -->
+    <entity name="Character" representedClassName="Character" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String" indexed="YES"/>
+        <attribute name="level" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="experiencePoints" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="characterClass" optional="YES" attributeType="String"/>
+        <attribute name="race" optional="YES" attributeType="String"/>
+        <attribute name="backgroundStory" optional="YES" attributeType="String"/>
+        <attribute name="alignment" optional="YES" attributeType="String"/>
+        <attribute name="strength" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="dexterity" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="constitution" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="intelligence" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="wisdom" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="charisma" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="currentHP" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="maximumHP" attributeType="Integer 16" defaultValueString="10" usesScalarValueType="YES"/>
+        <attribute name="temporaryHP" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="isTemplate" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES" indexed="YES"/>
+        <relationship name="sessions" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="GameSession" inverseName="characters" inverseEntity="GameSession"/>
+        <relationship name="inventory" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Item" inverseName="character" inverseEntity="Item"/>
+        <relationship name="conditions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Condition" inverseName="character" inverseEntity="Condition"/>
+        <relationship name="spells" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Spell" inverseName="character" inverseEntity="Spell"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    
+    <!-- Message Entity -->
+    <entity name="Message" representedClassName="Message" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="role" optional="YES" attributeType="String"/>
+        <attribute name="content" optional="YES" attributeType="String"/>
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO" indexed="YES"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="GameSession" inverseName="messages" inverseEntity="GameSession"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    
+    <!-- DiceRoll Entity -->
+    <entity name="DiceRoll" representedClassName="DiceRoll" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="diceType" optional="YES" attributeType="String"/>
+        <attribute name="count" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="modifier" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="purpose" optional="YES" attributeType="String"/>
+        <attribute name="advantage" optional="YES" attributeType="String"/>
+        <attribute name="results" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer" customClassName="[Int16]"/>
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO" indexed="YES"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="GameSession" inverseName="rolls" inverseEntity="GameSession"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    
+    <!-- Item Entity -->
+    <entity name="Item" representedClassName="Item" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <attribute name="quantity" attributeType="Integer 16" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="weight" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="itemDescription" optional="YES" attributeType="String"/>
+        <attribute name="isEquipped" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="character" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Character" inverseName="inventory" inverseEntity="Character"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    
+    <!-- Condition Entity -->
+    <entity name="Condition" representedClassName="Condition" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <attribute name="conditionDescription" optional="YES" attributeType="String"/>
+        <attribute name="duration" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="character" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Character" inverseName="conditions" inverseEntity="Character"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    
+    <!-- Spell Entity -->
+    <entity name="Spell" representedClassName="Spell" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="level" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="school" optional="YES" attributeType="String"/>
+        <attribute name="castingTime" optional="YES" attributeType="String"/>
+        <attribute name="range" optional="YES" attributeType="String"/>
+        <attribute name="duration" optional="YES" attributeType="String"/>
+        <attribute name="spellDescription" optional="YES" attributeType="String"/>
+        <attribute name="isPrepared" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="character" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Character" inverseName="spells" inverseEntity="Character"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="id"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    
+    <!-- Element positions for visual layout in Xcode -->
     <elements>
-        <element name="Item" positionX="-63" positionY="-18" width="128" height="44"/>
+        <element name="GameSession" positionX="-200" positionY="0" width="128" height="195"/>
+        <element name="Character" positionX="0" positionY="0" width="128" height="375"/>
+        <element name="Message" positionX="-400" positionY="100" width="128" height="105"/>
+        <element name="DiceRoll" positionX="-400" positionY="250" width="128" height="180"/>
+        <element name="Item" positionX="200" positionY="0" width="128" height="165"/>
+        <element name="Condition" positionX="200" positionY="200" width="128" height="135"/>
+        <element name="Spell" positionX="200" positionY="400" width="128" height="210"/>
     </elements>
 </model>
